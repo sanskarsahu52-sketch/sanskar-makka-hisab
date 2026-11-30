@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanskar Makka Hisab</title>
+<style>
+body{font-family:Arial;background:#f2f5f2;padding:15px}
+.card{background:white;padding:20px;border-radius:16px;margin:12px 0}
+textarea,input{width:100%;box-sizing:border-box;padding:14px;font-size:20px;border:1px solid #ccc;border-radius:10px}
+textarea{height:200px}
+h2{color:#176b43}
+button{padding:14px;border:0;border-radius:10px;background:#176b43;color:white;font-size:17px}
+.big{font-size:28px;color:#176b43;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="card">
+<h2>🌽 Sanskar Makka Hisab</h2>
+<p>हर तौल अलग लाइन में लिखें। 65500 = 65 किलो 500 ग्राम</p>
+<label>मक्का की तौल</label>
+<textarea id="w" placeholder="65500&#10;61400"></textarea>
+<p>भाव प्रति क्विंटल</p>
+<input id="r" type="number" value="2600">
+</div>
+<div class="card">
+<p>कुल किलो</p><h2 id="kg">0</h2>
+<p>कुल क्विंटल</p><h2 id="q">0</h2>
+<p>कुल रुपये</p><div class="big" id="amt">₹0</div>
+<p id="n">कुल तौल: 0</p>
+<button onclick="document.getElementById('w').value='';calc()">साफ करें</button>
+</div>
+<script>
+function calc(){
+let a=document.getElementById('w').value.split(/[\n,\s]+/).map(Number).filter(x=>x>0);
+let g=a.reduce((s,x)=>s+x,0),q=g/100000;
+let p=q*(Number(document.getElementById('r').value)||0);
+document.getElementById('kg').innerText=(g/1000)+' kg';
+document.getElementById('q').innerText=q.toFixed(3);
+document.getElementById('amt').innerText='₹'+p.toFixed(2);
+document.getElementById('n').innerText='कुल तौल: '+a.length;
+}
+document.getElementById('w').addEventListener('input',calc);
+document.getElementById('r').addEventListener('input',calc);
+calc();
+</script>
+</body>
+</html>
